@@ -1,0 +1,56 @@
+<UserControl x:Class="Trainer30XX.Views.WorldView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16">
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Desafio BONUS" Margin="0,0,0,8" />
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Estado" Opacity="0.6" />
+                    <TextBlock Grid.Column="1" Text="{Binding ChallengeState}" FontWeight="SemiBold" />
+                    <TextBlock Grid.Row="1" Text="Tipo" Opacity="0.6" Margin="0,4,0,0" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ChallengeType}" Margin="0,4,0,0" />
+                    <TextBlock Grid.Row="2" Text="Meta" Opacity="0.6" Margin="0,4,0,0" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ChallengeGoal}" Margin="0,4,0,0" />
+                    <TextBlock Grid.Row="3" Text="Tempo do último" Opacity="0.6" Margin="0,4,0,0" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ChallengeTime}" Margin="0,4,0,0" />
+                </Grid>
+            </Border>
+
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Bosses" />
+            <TextBlock Style="{StaticResource Hint}" Text="Aparecem depois da busca no heap (aba Itens, ou automática a cada 5 s)." />
+            <ContentControl Content="{Binding WeakBosses}" />
+            <ItemsControl ItemsSource="{Binding Bosses}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock FontSize="15" FontWeight="SemiBold">
+                                    <Run Text="{Binding Name, Mode=OneWay}" /><Run Text="{Binding Class, Mode=OneWay, StringFormat=  ({0})}" Foreground="Gray" FontWeight="Normal" />
+                                </TextBlock>
+                                <Grid Margin="0,6,0,0">
+                                    <ProgressBar Height="20" Value="{Binding Hp, Mode=OneWay}" Maximum="{Binding MaxHp, Mode=OneWay}" Foreground="#C0392B" />
+                                    <TextBlock Text="{Binding HpText}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                    <mah:NumericUpDown Width="120" Value="{Binding HpInput}" Minimum="1" Maximum="9999999" StringFormat="0" />
+                                    <Button Content="Definir vida" Margin="6,0,0,0" Command="{Binding SetHpCommand}" />
+                                    <Button Content="Deixar com 1" Margin="6,0,0,0" Command="{Binding OneHpCommand}" />
+                                    <Button Content="Vida cheia" Margin="6,0,0,0" Command="{Binding FullHpCommand}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

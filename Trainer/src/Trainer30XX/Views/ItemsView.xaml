@@ -1,0 +1,93 @@
+<UserControl x:Class="Trainer30XX.Views.ItemsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             x:Name="Root">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16">
+
+            <!-- Oferta aberta agora -->
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Tela &quot;Select an Aug!&quot; aberta" Margin="0,0,0,4" />
+            <TextBlock Style="{StaticResource Hint}" Text="{Binding OfferText}" />
+            <ItemsControl ItemsSource="{Binding OfferSlots}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Label}" VerticalAlignment="Center" Opacity="0.7" />
+                                <ContentControl Grid.Column="1" Content="{Binding Current}" />
+                                <ComboBox Grid.Column="2" Style="{StaticResource ItemPicker}" Margin="12,0"
+                                          ItemsSource="{Binding DataContext.Catalog, ElementName=Root}"
+                                          SelectedItem="{Binding Replacement}" />
+                                <Button Grid.Column="3" Content="Trocar" Command="{Binding ApplyCommand}" MinWidth="90" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Oferta fixa -->
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Oferta fixa" />
+            <Border Style="{StaticResource Card}" DataContext="{Binding OfferOverride}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Description}" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                        </StackPanel>
+                        <mah:ToggleSwitch Grid.Column="1" IsOn="{Binding IsEnabled}" OnContent="Ligado" OffContent="Desligado" MinWidth="130" />
+                    </Grid>
+                    <ComboBox Style="{StaticResource ItemPicker}" Margin="0,10,0,0" mah:TextBoxHelper.Watermark="Opção 1 (vazio = original)"
+                              ItemsSource="{Binding DataContext.Catalog, ElementName=Root}" SelectedItem="{Binding Slot1}" />
+                    <ComboBox Style="{StaticResource ItemPicker}" Margin="0,6,0,0" mah:TextBoxHelper.Watermark="Opção 2 (vazio = original)"
+                              ItemsSource="{Binding DataContext.Catalog, ElementName=Root}" SelectedItem="{Binding Slot2}" />
+                    <ComboBox Style="{StaticResource ItemPicker}" Margin="0,6,0,0" mah:TextBoxHelper.Watermark="Opção 3 (vazio = original)"
+                              ItemsSource="{Binding DataContext.Catalog, ElementName=Root}" SelectedItem="{Binding Slot3}" />
+                    <Button Content="Limpar opções" HorizontalAlignment="Left" Margin="0,8,0,0"
+                            Command="{Binding DataContext.ClearOverrideCommand, ElementName=Root}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Itens soltos no mapa -->
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Augs soltos no mapa" />
+            <TextBlock Style="{StaticResource Hint}"
+                       Text="Transforme um aug no chão em qualquer outro item: o nome, o ícone e o efeito mudam na hora. Funciona junto com o multiplicador." />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button Content="Procurar agora" Command="{Binding ScanCommand}" MinWidth="130" />
+                <mah:ToggleSwitch IsOn="{Binding AutoScan}" OnContent="Procurar a cada 5 s" OffContent="Procurar a cada 5 s" Margin="12,0,0,0" />
+                <mah:ProgressRing Width="20" Height="20" Margin="8,0" IsActive="{Binding IsScanning}" />
+                <TextBlock Text="{Binding PickupsText}" VerticalAlignment="Center" Opacity="0.7" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Pickups}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentControl Content="{Binding Current}" />
+                                <ComboBox Grid.Column="1" Style="{StaticResource ItemPicker}" Margin="12,0"
+                                          ItemsSource="{Binding DataContext.Catalog, ElementName=Root}"
+                                          SelectedItem="{Binding Replacement}" />
+                                <Button Grid.Column="2" Content="Transformar" Command="{Binding TransformCommand}" MinWidth="110" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

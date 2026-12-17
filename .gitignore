@@ -1,0 +1,27 @@
+# Build
+bin/
+obj/
+.vs/
+*.user
+
+# Material derivado do jogo (propriedade da Batterystaple Games): gere localmente
+extract/
+dump/
+*.bin
+*.json.cache
+img.bin
+
+# Dumps e fotos de memória do processo (nunca versionar)
+*.npz
+*.dmp
+*.raw
+*.mem
+
+# Temporários
+*.log
+__pycache__/
+Trainer/*-report.txt
+Trainer/shots/
+Trainer/bin-test/
+Trainer/*.txt
+Trainer/*.progress

@@ -1,0 +1,57 @@
+<mah:MetroWindow x:Class="Trainer30XX.Views.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                 xmlns:views="clr-namespace:Trainer30XX.Views"
+                 Title="30XX Trainer" Width="1000" Height="740" MinWidth="820" MinHeight="560"
+                 WindowStartupLocation="CenterScreen" TitleCharacterCasing="Normal" GlowBrush="{DynamicResource MahApps.Brushes.Accent}">
+    <mah:MetroWindow.Resources>
+        <Style TargetType="TabItem" BasedOn="{StaticResource MahApps.Styles.TabItem}">
+            <Setter Property="mah:HeaderedControlHelper.HeaderFontSize" Value="17" />
+            <Setter Property="mah:HeaderedControlHelper.HeaderMargin" Value="10,6" />
+        </Style>
+    </mah:MetroWindow.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Barra de conexão -->
+        <Border Padding="16,8" Background="{DynamicResource MahApps.Brushes.Gray10}">
+            <StackPanel Orientation="Horizontal">
+                <Ellipse Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,10,0">
+                    <Ellipse.Style>
+                        <Style TargetType="Ellipse">
+                            <Setter Property="Fill" Value="#C0392B" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                    <Setter Property="Fill" Value="#2ECC71" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Style>
+                </Ellipse>
+                <TextBlock Text="{Binding ConnectionText}" VerticalAlignment="Center" FontSize="14" />
+            </StackPanel>
+        </Border>
+
+        <mah:MetroTabControl Grid.Row="1" TabStripPlacement="Top" mah:TabControlHelper.Underlined="TabPanel">
+            <TabItem Header="Painel">
+                <views:DashboardView DataContext="{Binding Dashboard}" />
+            </TabItem>
+            <TabItem Header="Inventário">
+                <views:InventoryView DataContext="{Binding Inventory}" />
+            </TabItem>
+            <TabItem Header="Itens">
+                <views:ItemsView DataContext="{Binding Items}" />
+            </TabItem>
+            <TabItem Header="Mundo">
+                <views:WorldView DataContext="{Binding World}" />
+            </TabItem>
+            <TabItem Header="Registro">
+                <ListBox ItemsSource="{Binding LogEntries}" Margin="12" FontFamily="Consolas" />
+            </TabItem>
+        </mah:MetroTabControl>
+    </Grid>
+</mah:MetroWindow>
